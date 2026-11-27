@@ -119,10 +119,10 @@ SKILL.md 步骤 1 加载本文件，调查全程按本文执行。安全护栏�
 
 大日志、目录搜索、SLS 大结果先按待证问题限定资产、时间和字段；预估仍大时才派子 agent 读取，回传决定性原文和 `references/findings_spec.md` 规定的证据记录，不只给结论。内联降级遵守同一完整性要求。
 
-每次读取先检查命令退出状态和工具实际返回的完整性信息：SIREN `run` 看首行（`outcome`、`exit_code`、`capture_incomplete`、`file`）和 `Preview:` 行的省略范围，`run_batch` 看各主机的 `preview_complete`；头尾预览不代表全量，`wc -l` 也不能证明传输未截断。字段未提供时记「完整性未知」，不得猜为完整。截断后优先按时间/条件分块补读，必要时使用工具实际支持的完整输出模式并再次检查；仍有省略就记录未读范围，不凭已展示部分断言没有其他命中。错误输出、权限拒绝与空结果分开处理。
+每次读取先检查命令退出状态和工具实际返回的完整性信息：SIREN `run` 看首行（`outcome`、`exit_code`、`capture_incomplete`、`file`）和 `Preview:` 行的省略范围，`run_batch` 看各主机标题行（`outcome`、`exit`、`path`）和预览后的 `[... N of M bytes shown ...]` 行；头尾预览不代表全量，`wc -l` 也不能证明传输未截断。字段未提供时记「完整性未知」，不得猜为完整。截断后优先按时间/条件分块补读，必要时使用工具实际支持的完整输出模式并再次检查；仍有省略就记录未读范围，不凭已展示部分断言没有其他命中。错误输出、权限拒绝与空结果分开处理。
 
-- **run_batch**：每台预览 1 KiB；结果被截断时返回 `path`（`runs/<audit_id>.txt`）和正文起始行 `body_start_line`，按此读文件，不为补读重跑命令。需保留的大段原文按运行环境既有证据规则落盘（如 AIR 的 `evidence/`），之后用 `grep`/`sed -n` 读片段，不整文件回读。
-- **exec 脚本**：Codex 经 exec 脚本调工具时只取需要的部分。`run` 只返回文本，取首行和所需输出片段；其他工具取 `structuredContent` 中需要的字段（如 `outcome`、`audit_id`）。不 `text()` 整个结果；首行声明 `// @exec: {"max_output_tokens": N}`。
+- **run_batch**：每台预览 1 KiB；预览被截断时，该主机标题行的 `path=`（`runs/<audit_id>.txt`）就是完整输出，按此读文件，不为补读重跑命令。需保留的大段原文按运行环境既有证据规则落盘（如 AIR 的 `evidence/`），之后用 `grep`/`sed -n` 读片段，不整文件回读。
+- **exec 脚本**：Codex 经 exec 脚本调工具时只取需要的部分。SIREN 工具只返回文本：取首行或标题行里需要的字段（如 `outcome`、`audit_id`）和所需输出片段。不 `text()` 整个结果；首行声明 `// @exec: {"max_output_tokens": N}`。
 - **图片**：默认 `detail: "low"`；需读小字才用 `view_image` 的 `original`，且一次一张。
 
 ### 本地长任务
