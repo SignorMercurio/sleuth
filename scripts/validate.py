@@ -4,7 +4,8 @@
 Checks:
   1. skills/sleuth/SKILL.md frontmatter parses as YAML, name is `sleuth`,
      description <= 1024 chars, and the routing, guardrail and workflow markers
-     declared by evals/semantic_config.json remain present.
+     declared by evals/semantic_config.json remain present. SKILL.md stays
+     within SKILL_SIZE_LIMIT bytes.
   2. skills/sleuth/agents/openai.yaml, skills/sleuth/agents/interface.yaml and
      manifest.json parse; the shared display fields and activation posture agree
      between the canonical interface and the Codex adapter.
@@ -27,6 +28,8 @@ import sys
 import yaml
 
 DESCRIPTION_LIMIT = 1024
+# SKILL.md holds every must-follow rule and is read whole at the start of each session.
+SKILL_SIZE_LIMIT = 10 * 1024
 SKILL_ROOT = pathlib.Path("skills/sleuth")
 SKILL_PATH = SKILL_ROOT / "SKILL.md"
 
@@ -60,6 +63,9 @@ def markers(section, key):
 
 
 skill = SKILL_PATH.read_text(encoding="utf-8")
+skill_size = SKILL_PATH.stat().st_size
+if skill_size > SKILL_SIZE_LIMIT:
+    errors.append(f"{SKILL_PATH}: {skill_size} bytes (limit {SKILL_SIZE_LIMIT})")
 m = re.match(r"^---\n(.*?)\n---\n", skill, re.S)
 if not m:
     errors.append(f"{SKILL_PATH}: missing YAML frontmatter")
