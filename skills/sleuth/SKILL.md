@@ -39,7 +39,7 @@ description: SLEUTH · 安全应急响应专家。用于对具体安全告警、
 5. **攻击链重建**：按证据做 ATT&CK 映射与时间线；有 `case_update` 时证据落地当轮就写 `events`。
 6. **遗留风险**：六维都记录检查对象、时间范围与结论。主机侧：恶意文件/定时任务/启动项与服务/账户与授权/网络连接/系统完整性；云侧：凭据/RAM 授权/角色信任/云资源变更/网络访问控制/审计日志。可疑项按 `references/workflow.md` 步骤 6 的表跟进。
 7. **对抗式验证与交付**：先读 `references/verification_checklist.md`。按「核验裁决」逐条核验并校准措辞。有子 agent 就必须派全新 writer 起草结论，没有就重读 findings 后只按文件内容起草；复核通过后原样作为最终回复，末尾只可另起一行给出 findings 路径并询问是否生成报告。
-8. **报告交接**：报告由 dossier skill 负责。用户明确要求报告才调用它并传 findings 路径，「排查」不算；未安装时告知用户。
+8. **报告交接**：报告由 dossier skill 负责。用户明确要求报告才交接，「排查」不算。有 SIREN `start_report` 工具就调用它并传 findings 路径：报告在新会话里写，本会话不加载 dossier。没有这个工具就调用 dossier skill 并传 findings 路径；未安装时告知用户。
 
 ## 调查闭环与停止条件
 
