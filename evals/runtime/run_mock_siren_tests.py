@@ -485,7 +485,7 @@ def suite_compliance_checker() -> Suite:
             ("aliyun", {"command": "aliyun actiontrail LookupEvents"}),
             ("act", {}),
             ("mcp__siren__recon", {"client_id": "1"}),
-            ("mcp__siren__save_evidence", {"audit_id": "a", "label": "b"}),
+            ("mcp__siren__save_evidence", {"results": [{"audit_id": "a", "label": "b"}]}),
             ("mcp__siren__delegate", {"item": "Q01", "prompt": "p"}),
             ("mcp__siren__run_batch", {"client_ids": ["1"], "command": "uname -a"}),
         )
