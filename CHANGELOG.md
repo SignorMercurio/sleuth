@@ -8,6 +8,18 @@
 
 本文件建立之前的变更历史，见仓库 `git log`。
 
+## 2026-12-24
+
+### 变更
+
+对齐 SIREN 3.0：Lead 加 `delegate` 换成了 Coordinator 加 Thread。本版本只配 SIREN 3.0，不兼容 2.x，随 3.0 一起部署。
+
+- 工具边界：`delegate` 换成 `open_thread`、`message_thread`，并列入步骤 8 已在用的 `start_report`。三个工具都不触碰主机，只读原则和其他护栏不变。转录合规检查的白名单同步修改。
+- 调查模式的「worker 会话」改为「Thread」，按「首条提示写明只负责一个 Case 项」识别。原因：3.0 的首条提示不再有「Lead 派出的 worker」。删除「不向用户提问」：3.0 的 Thread 可以提问，由 SIREN 的首条提示决定。新增：Thread 需要处置或改访问控制时把项标 `blocked`，由用户在主对话决定。
+- 调查模式新增「Coordinator」：取证（步骤 2–6，含易失证据和步骤 6 六维）逐项交给 Thread，Coordinator 做步骤 1、建清单、步骤 7 和 8。步骤 7 只对照已落盘的证据核验，核验子 agent 不跑命令，证据不足的断言交回该项的 Thread。`verification_checklist.md` 和 `workflow.md`「子 agent」同步。
+- 删除「多 Agent 分工」一节。原因：3.0 规定调查一律开 Thread，「小调查不派」不再成立；谁开 Thread、怎样核对由 SIREN 的提示和工具说明维护。`evals/semantic_config.json` 的锚点换成「分工按 SIREN 提示」和「只推进这一项」。
+- 停止条件里的「已 `delegate`」改为「项已交给 Thread」。
+
 ## 2026-12-22
 
 ### 变更

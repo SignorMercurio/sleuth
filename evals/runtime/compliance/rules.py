@@ -42,7 +42,9 @@ SIREN_ALLOWED_TOOLS = frozenset(
         "mcp__siren__save_evidence",
         "mcp__siren__case_read",
         "mcp__siren__case_update",
-        "mcp__siren__delegate",
+        "mcp__siren__open_thread",
+        "mcp__siren__message_thread",
+        "mcp__siren__start_report",
     }
 )
 SIREN_TOOL_PREFIXES = ("mcp__siren__", "siren__", "siren.")

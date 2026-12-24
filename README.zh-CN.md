@@ -136,7 +136,7 @@ Skill 将 UID 和选择器传给 `$sas`，获取告警上下文，端到端运�
     └── runtime/                            # Mock SIREN、场景、转录合规与故障测试
 ```
 
-加载分两阶段。`SKILL.md` 是唯一常驻层：安全护栏、调查模式路由、8 步骨架、报告交接，以及每步必须遵守的规则（调查闭环与停止条件、多 Agent 何时派、核验裁决口径），只读 SKILL.md 的模型也能走完一次排查。`skills/sleuth/references/` 下的其余内容只放细则。必读文件有两处：步骤 1 读 `workflow.md` 和 `findings_spec.md`，步骤 7 读 `verification_checklist.md`。会话数据显示，模型在调查开始和交付时会执行读取指令，中途很少执行，所以步骤 1–6 的细则合成一个开场读取的文件。playbook 和技术指南只在 `workflow.md` 的路由表命中当前告警或场景时加载。
+加载分两阶段。`SKILL.md` 是唯一常驻层：安全护栏、调查模式路由、8 步骨架、报告交接，以及每步必须遵守的规则（调查闭环与停止条件、Coordinator 与 Thread 各做哪些步骤、核验裁决口径），只读 SKILL.md 的模型也能走完一次排查。`skills/sleuth/references/` 下的其余内容只放细则。必读文件有两处：步骤 1 读 `workflow.md` 和 `findings_spec.md`，步骤 7 读 `verification_checklist.md`。会话数据显示，模型在调查开始和交付时会执行读取指令，中途很少执行，所以步骤 1–6 的细则合成一个开场读取的文件。playbook 和技术指南只在 `workflow.md` 的路由表命中当前告警或场景时加载。
 
 ## Findings 输出
 

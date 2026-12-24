@@ -110,10 +110,10 @@ SKILL.md 步骤 1 加载本文件，调查全程按本文执行。安全护栏�
 ### 工具可用性
 
 - **Case Board**：`case_read`/`case_update` 只在 SIREN AIR 的 Project 端点提供；Raven 等其他运行时没有这些工具，按 `references/findings_spec.md`「排查清单位置」使用 Markdown 清单。
-- **多 Agent 分工**：`delegate` 只在 SIREN AIR 的 Project 端点提供。何时派和收到结果后的核对见 SKILL.md「多 Agent 分工」，参数和 worker 的行为以 `delegate` 的工具说明为准；worker 的规则由 SIREN 写在它的首条提示里。
+- **Thread**：`open_thread`/`message_thread` 只在 SIREN AIR 的 Coordinator 会话提供。谁开 Thread、Thread 做什么、收到它的消息后怎样核对，以这两个工具的说明和 SIREN 的提示为准；各步骤归谁见 SKILL.md「调查模式」。
 - **证据保存**：`save_evidence` 把 `audit_id` 对应的结果原样存入 Project 的 `evidence/`，只在 SIREN AIR 的 Project 端点提供；其他运行时把决定性原文写进 findings 证据记录。
 - **run 结果文件**：SIREN 的 Project 端点把每次有输出的 run 存为 Project 目录的 `runs/<audit_id>.txt`，文件头记录主机、命令和时间，之后是完整输出；用本地文件工具读取和搜索。其他端点不保存完整输出，超出预览的部分用完整输出模式或缩小命令重取。
-- **子 agent**：隔离大输出或做独立核验与结论交付时，用运行环境的 subagent / 委托机制。调查与核验子 agent 同受只读护栏约束，能访问 SIREN 就让它跑定向只读命令，不能就只处理传入的证据文本；结论 writer 不得访问 SIREN。派发提示写明子 agent 要读的文件：调查与核验子 agent 只读 SKILL.md「安全护栏」和提示点名的 reference 小节，不自行加载其他 references；writer 的读取范围见 `references/verification_checklist.md`「结论交付隔离」。运行时不提供子 agent 时按内联方式降级，不跳过对应步骤。
+- **子 agent**：隔离大输出或做独立核验与结论交付时，用运行环境的 subagent / 委托机制。调查与核验子 agent 同受只读护栏约束，能访问 SIREN 就让它跑定向只读命令，不能就只处理传入的证据文本；Coordinator 派的核验子 agent 只处理传入的证据文本；结论 writer 不得访问 SIREN。派发提示写明子 agent 要读的文件：调查与核验子 agent 只读 SKILL.md「安全护栏」和提示点名的 reference 小节，不自行加载其他 references；writer 的读取范围见 `references/verification_checklist.md`「结论交付隔离」。运行时不提供子 agent 时按内联方式降级，不跳过对应步骤。
 
 ### 大输出与截断
 
