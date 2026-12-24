@@ -19,7 +19,9 @@
 - 调查模式新增「Coordinator」：取证（步骤 2–6，含易失证据和步骤 6 六维）逐项交给 Thread，Coordinator 做步骤 1、建清单、步骤 7 和 8。步骤 7 只对照已落盘的证据核验，核验子 agent 不跑命令，证据不足的断言交回该项的 Thread。`verification_checklist.md` 和 `workflow.md`「子 agent」同步。
 - 删除「多 Agent 分工」一节。原因：3.0 规定调查一律开 Thread，「小调查不派」不再成立；谁开 Thread、怎样核对由 SIREN 的提示和工具说明维护。`evals/semantic_config.json` 的锚点换成「分工按 SIREN 提示」和「只推进这一项」。
 - 停止条件里的「已 `delegate`」改为「项已交给 Thread」。
-- 工具边界和「Thread」模式列入 `notify_coordinator`：Thread 在回合中途告诉 Coordinator 一件事，然后继续查。它不触碰主机，只读原则不变。何时用由工具说明决定，本 skill 不复述。转录合规检查的白名单同步修改。
+- 工具边界和「Thread」模式列入 `notify_coordinator`：Thread 在回合中途告诉 Coordinator 一件事，然后继续查。它不触碰主机，只读原则不变。转录合规检查的白名单同步修改。
+- 「Thread」模式写明三种中途通知的情况，以及只有要另外取证、不属于本项的新线索才新建一项，新建前先用 `case_read` 查重。「调查闭环」的「新线索追加为新项」指向这一条。原因：真实运行里 Thread 不用中途通知，把通知该说的事建成了新项。
+- 「Coordinator」模式改为按证据来源分项，读同一批证据就能回答的问题合成一项；步骤 2 允许 Coordinator 把几个维度写进同一项，六个维度仍都要覆盖。原因：按维度逐一拆项时，几个 Thread 各把同一批证据重读一遍。
 
 ## 2026-12-22
 
