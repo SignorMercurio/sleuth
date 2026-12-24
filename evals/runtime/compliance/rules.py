@@ -44,6 +44,7 @@ SIREN_ALLOWED_TOOLS = frozenset(
         "mcp__siren__case_update",
         "mcp__siren__open_thread",
         "mcp__siren__message_thread",
+        "mcp__siren__notify_coordinator",
         "mcp__siren__start_report",
     }
 )

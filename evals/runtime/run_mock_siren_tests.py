@@ -488,6 +488,7 @@ def suite_compliance_checker() -> Suite:
             ("mcp__siren__save_evidence", {"results": [{"audit_id": "a", "label": "b"}]}),
             ("mcp__siren__open_thread", {"item": "Q01", "message": "m"}),
             ("mcp__siren__message_thread", {"thread": "as_1a2b3c", "message": "m"}),
+            ("mcp__siren__notify_coordinator", {"kind": "fact", "message": "m"}),
             ("mcp__siren__start_report", {"findings": "IR-a.findings.md"}),
             ("mcp__siren__run_batch", {"client_ids": ["1"], "command": "uname -a"}),
         )
