@@ -16,6 +16,7 @@
 - 「Thread」模式新增：取证前先读 `references/workflow.md`；`workflow.md` 开头同步。原因：读这个文件原来只写在步骤 1，Thread 不做步骤 1。SIREN 3.0 对比评测的 98 个 Thread 会话里，24 个读了 `workflow.md`，1 个读了 `playbooks.md`，没有一个读技术专题；2.x 的 31 个会话全部读了 `workflow.md`，22 个读了 `playbooks.md`。取证细则和知识路由因此到不了实际取证的会话。只读护栏不变。
 - 删除与别处重复的句子，行为不变：SKILL.md 开头重复 frontmatter 描述的一句；步骤 8 里「报告由 dossier skill 负责」和「报告在新会话里写」；`workflow.md`「证据保存」「run 结果文件」里与 SIREN 工具说明重复的部分，只留其他运行时的做法。
 - `workflow.md` 拆成两份：步骤 1 的细则和排查清单的写法移到新文件 `intake.md`，`workflow.md` 只留步骤 2–6、知识路由和运行机制。步骤 1 改为读 `intake.md` 和 `findings_spec.md`；自己取证的会话仍在步骤 1 一并读 `workflow.md`，所以单会话和 Raven 流程读到的内容不变；步骤 1 写明 Coordinator 不读它。原因：Coordinator 不取证，却每次读完约 18 KB 的取证细则；拆分后它只读约 4 KB，Thread 也不再读接警细则。内容原样搬移，没有改写规则，只读护栏不变。`evals/semantic_config.json` 给 `intake.md` 加锚点，「最短必要证据」随清单写法移过去。
+- 上面两条的 airbench 实测（SIREN d20f5f12，Pi DeepSeek，拆分前 83ee89b 和拆分后各 16 次）：Thread 读 `workflow.md` 从 13/27 升到 24/31，最后一轮 14/15；Coordinator 读 `workflow.md` 从 16/16 降到最后一轮 0/8（第一轮 5/8，之后步骤 1 写明 Coordinator 不读）。Found 0.963 对 0.974，严重误判 0 对 0，每次费用 0.99 元对 1.01 元，都在波动范围内。Thread 读 `playbooks.md` 没有变化，2/27 对 2/31：读了知识路由也很少去读 playbook。
 
 ## 2026-12-24
 
