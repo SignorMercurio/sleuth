@@ -121,7 +121,8 @@ Report generation, merging, revision, and review live in the `dossier` skill (`s
 │       │   ├── interface.yaml              # Canonical cross-target interface contract
 │       │   └── openai.yaml                 # Codex app metadata and SIREN MCP dependency hint
 │       └── references/
-│           ├── workflow.md                 # Read at step 1: step 1-6 detail, knowledge routing table, runtime mechanics, SIREN failures
+│           ├── intake.md                   # Read at step 1: step 1 detail (input, capabilities, scope) and how to build the checklist
+│           ├── workflow.md                 # Read by the session that collects evidence: step 2-6 detail, knowledge routing table, runtime mechanics, SIREN failures
 │           ├── findings_spec.md            # Read at step 1: per-host findings worksheet (naming, slugs, structure); read by dossier
 │           ├── verification_checklist.md   # Read at step 7: adversarial verification gate and conclusion delivery
 │           ├── playbooks.md                # On demand: alarm-type playbooks
@@ -139,7 +140,7 @@ Report generation, merging, revision, and review live in the `dossier` skill (`s
     └── runtime/                            # Mock SIREN, scenarios, transcript compliance, and fault tests
 ```
 
-Loading is two-phase. `SKILL.md` is the only resident layer: safety rails, investigation-mode routing, the 8-step skeleton, the report handoff, and the rules each step must follow (the investigation loop and stop conditions, which steps a Coordinator and its Threads each take, and verdict rules). A model that reads only `SKILL.md` can still run a full investigation. Everything else under `skills/sleuth/references/` holds detail. There are two required reads: `workflow.md` and `findings_spec.md` at step 1, and `verification_checklist.md` at step 7. Session data showed that models follow a read instruction at the start of an investigation and at delivery, but rarely in between, so the step 1-6 detail is one file read up front. Playbooks and tradecraft guides load only when the routing table in `workflow.md` matches the current alarm or scenario.
+Loading is two-phase. `SKILL.md` is the only resident layer: safety rails, investigation-mode routing, the 8-step skeleton, the report handoff, and the rules each step must follow (the investigation loop and stop conditions, which steps a Coordinator and its Threads each take, and verdict rules). A model that reads only `SKILL.md` can still run a full investigation. Everything else under `skills/sleuth/references/` holds detail. There are two required reads: `intake.md`, `findings_spec.md` and `workflow.md` at step 1, and `verification_checklist.md` at step 7. Session data showed that models follow a read instruction at the start of an investigation and at delivery, but rarely in between, so a session that collects evidence itself reads the step 2-6 detail up front too. Under SIREN 3.0 a Coordinator hands steps 2-6 to Threads: it reads only `intake.md` and `findings_spec.md`, and each Thread reads `workflow.md` before it collects evidence. Playbooks and tradecraft guides load only when the routing table in `workflow.md` matches the current alarm or scenario.
 
 ## Findings output
 

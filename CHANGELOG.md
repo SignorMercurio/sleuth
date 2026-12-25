@@ -15,6 +15,7 @@
 - `findings_spec.md`「结论交付层使用规则」改写步骤 7 对话结论的写法：第一段先给事件定性，不以表格或调查过程开头；之后只写关键证据、用户点名问的问题、「需要你决定或动手」和「缺口」四段，后两段每次都写；其余细节留在 findings 和 Case Board。原因：用户先读到的是一张步骤表，定性在表后面，要用户决定的事没有单独一段。SIREN 3.0 的系统提示同步要求先给定性并以这两段收尾，随 3.0 一起部署。airbench 实测（SIREN 3cf0f477，Pi DeepSeek，改后 16 次、改前 8 次）：表格前先给定性 16/16 对 3/8，单列「需要你决定或动手」15/16 对 0/8，结论正文中位 1830 字对 2056 字，Found 0.922 对 0.973（此前 24 次为 0.926）。规则里的 800 字上限没有一次达到，实际约束的是结构。措辞等级、只读护栏和结论只取「已验证」findings 的规则不变；这个篇幅只约束对话结论，不约束 dossier 的正式报告。
 - 「Thread」模式新增：取证前先读 `references/workflow.md`；`workflow.md` 开头同步。原因：读这个文件原来只写在步骤 1，Thread 不做步骤 1。SIREN 3.0 对比评测的 98 个 Thread 会话里，24 个读了 `workflow.md`，1 个读了 `playbooks.md`，没有一个读技术专题；2.x 的 31 个会话全部读了 `workflow.md`，22 个读了 `playbooks.md`。取证细则和知识路由因此到不了实际取证的会话。只读护栏不变。
 - 删除与别处重复的句子，行为不变：SKILL.md 开头重复 frontmatter 描述的一句；步骤 8 里「报告由 dossier skill 负责」和「报告在新会话里写」；`workflow.md`「证据保存」「run 结果文件」里与 SIREN 工具说明重复的部分，只留其他运行时的做法。
+- `workflow.md` 拆成两份：步骤 1 的细则和排查清单的写法移到新文件 `intake.md`，`workflow.md` 只留步骤 2–6、知识路由和运行机制。步骤 1 改为读 `intake.md` 和 `findings_spec.md`；没有 `open_thread`、自己取证的会话仍在步骤 1 一并读 `workflow.md`，所以单会话和 Raven 流程读到的内容不变。原因：Coordinator 不取证，却每次读完约 18 KB 的取证细则；拆分后它只读约 4 KB，Thread 也不再读接警细则。内容原样搬移，没有改写规则，只读护栏不变。`evals/semantic_config.json` 给 `intake.md` 加锚点，「最短必要证据」随清单写法移过去。
 
 ## 2026-12-24
 

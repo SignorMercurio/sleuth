@@ -89,9 +89,13 @@
       "没查到≠不存在",
       "时间或路径对应≠已证实"
     ],
+    "skills/sleuth/references/intake.md": [
+      "输入判别",
+      "能力确认",
+      "最短必要证据"
+    ],
     "skills/sleuth/references/workflow.md": [
       "知识路由",
-      "最短必要证据",
       "追加为新项",
       "不得为了字段完整或告警名称强行匹配 CVE",
       "timeout_seconds"
