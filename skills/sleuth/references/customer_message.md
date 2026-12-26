@@ -13,7 +13,7 @@
 - 整条消息放进一个 `text` 代码块，块里是钉钉能直接显示的纯文本：不用 `**`、`#`、表格、反引号和链接语法。
 - 分节用「一、二、三」，节内用「1. 2. 3.」，一条只写一个事实。
 - 时间写到分钟并带日期，统一换算为北京时间。
-- 不写内部标识：Case Board 的 `Q`、`TL`、`CE` 编号，SIREN Client 编号，`audit_id`，`runs/` 和 `evidence/` 路径，工具名，findings。证据写客户能自己检索的标识：告警 ID、RequestID、事件 ID，或日志源加时间。
+- 不写内部标识：Case Board 的 `TL`、`CE`、`R` 编号，SIREN Client 编号，`audit_id`，`runs/` 和 `evidence/` 路径，工具名，findings。证据写客户能自己检索的标识：告警 ID、RequestID、事件 ID，或日志源加时间。
 - 不用代词指代对象（「该主机」「上述 AK」「它」），每次写实际标识：主机名加私网 IP、实例名、RAM 用户名、AccessKey ID。AccessKey ID 可以写全，Secret、口令和令牌一律不写。
 - 恶意域名和 URL 写成 `example[.]com`、`hxxp://`，防止在聊天里被点开。IP 原样写，方便客户直接加黑名单。
 - 对象超过 10 个（AK、IP、主机）时，正文写数量和两三个代表项，全量清单放在第二个 `text` 代码块，一行一个。
