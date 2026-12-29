@@ -79,7 +79,7 @@
 
 - **Case Board**：`case_read`/`case_update` 只在 SIREN AIR 的 Project 端点提供；Raven 等其他运行时没有这些工具，按 `references/findings_spec.md`「排查清单位置」使用 Markdown 清单。
 - **Thread**：`open_thread`/`message_thread` 只在 SIREN AIR 的 Coordinator 会话提供，`notify_coordinator` 只在 Thread 提供。谁开 Thread、Thread 做什么、何时中途通知、收到它的消息后怎样核对，以这些工具的说明和 SIREN 的提示为准；各步骤归谁见 SKILL.md「调查模式」。
-- **证据保存**：没有 `save_evidence` 的运行时把决定性原文写进 findings 证据记录。
+- **证据保存**：没有 `save_evidence` 的运行时把决定性原文写进 findings 证据记录。原始记录保存成了文件时（`save_evidence`、`-save`、`runs/<audit_id>.txt`、导出的日志或样本），保存后立即算它的 SHA256，把文件名和哈希记进该条证据和 findings §13 证据登记表，之后不再改动这个文件；运行环境不能算哈希时写「未保存」并注明原因，不补算、不编造。规则见 `references/findings_spec.md`「证据记录」。
 - **run 结果文件**：只有 SIREN 的 Project 端点保存 `runs/<audit_id>.txt`。其他端点不保存完整输出，超出预览的部分用完整输出模式或缩小命令重取。
 - **子 agent**：隔离大输出或做独立核验与结论交付时，用运行环境的 subagent / 委托机制。调查与核验子 agent 同受只读护栏约束，能访问 SIREN 就让它跑定向只读命令，不能就只处理传入的证据文本；Coordinator 派的核验子 agent 只处理传入的证据文本；结论 writer 不得访问 SIREN。派发提示写明子 agent 要读的文件：调查与核验子 agent 只读 SKILL.md「安全护栏」和提示点名的 reference 小节，不自行加载其他 references；writer 的读取范围见 `references/verification_checklist.md`「结论交付隔离」。运行时不提供子 agent 时按内联方式降级，不跳过对应步骤。
 
